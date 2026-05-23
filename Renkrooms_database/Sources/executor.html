@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EXECUTOR</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+input{
+padding:10px;
+width:250px;
+margin-top:20px;
+}
+
+button{
+padding:10px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>EXECUTOR</h1>
+
+<input id="code" placeholder="Kod gir">
+<br>
+<button onclick="run()">EXECUTE</button>
+
+<script>
+
+const codes = [
+"Ressamreal",
+"Srec",
+"Slowjosh",
+"Trap",
+"Text",
+"Cucegoz",
+"Mankenkukla",
+"Kuklakiz",
+"Goldenressamreal"
+];
+
+function run(){
+
+let input = document.getElementById("code").value.trim();
+
+if(codes.includes(input)){
+
+let data = JSON.parse(localStorage.getItem("rr_data") || "[]");
+
+data.push(input);
+
+localStorage.setItem("rr_data", JSON.stringify(data));
+
+alert("OK: " + input);
+
+console.log("SENT:", input);
+
+}else{
+alert("INVALID CODE");
+}
+
+}
+
+</script>
+
+</body>
+</html>
